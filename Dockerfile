@@ -5,13 +5,10 @@
 # running on the host, reached over the network the same way local dev
 # already reaches it).
 #
-# IMPORTANT - this image has never been built or run: Docker isn't
-# installed in this project's development environment (confirmed via
-# `docker --version` -> "command not found"), so this was written
-# carefully against documented `uv`/Python conventions but could not be
-# verified with a real `docker build`. Treat it as a first draft to
-# validate the first time it's actually built, not a proven artifact -
-# see PROJECT_TRACKER.md's Phase 8 entry for the full caveat.
+# Built on every push and pull request by .github/workflows/ci.yml (the
+# "Docker image builds" job), which also checks that the app imports
+# inside the image. It was first written without Docker available
+# locally; CI is now the check that it still builds.
 
 FROM python:3.11-slim
 
